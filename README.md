@@ -1,75 +1,66 @@
 # WA MultiDesk by AzharyDev
 
-A Windows desktop workspace for managing multiple independent sessions of the **official WhatsApp Web** in one application.
+**Kelola beberapa akun WhatsApp Web dalam satu aplikasi desktop Windows.**
 
-> WA MultiDesk is an independent, unofficial desktop wrapper. It is not affiliated with, endorsed by, or sponsored by WhatsApp or Meta Platforms, Inc.
+WA MultiDesk adalah aplikasi desktop berbasis Electron yang memungkinkan pengguna membuka dan mengelola beberapa akun WhatsApp Web dalam satu tempat dengan sesi login yang tersimpan secara terpisah.
 
-## Features
+## ✨ Fitur Utama
 
-- Multiple WhatsApp Web accounts with independent persistent sessions.
-- Account sidebar with pinning and account switching.
-- Up to four WhatsApp Web panels visible at once.
-- Local notifications from WhatsApp Web.
-- Privacy Mode with configurable blur for contact names, message text, chat previews, avatars, and media.
-- Local settings and session storage.
+- **Multi Akun** — Membuka beberapa akun WhatsApp Web dalam satu aplikasi.
+- **Sesi Persisten** — Sesi login setiap akun disimpan secara lokal agar tidak perlu login berulang kali.
+- **Manajemen Akun** — Menambahkan dan menghapus akun WhatsApp.
+- **Pin Akun** — Menandai akun penting agar lebih mudah diakses.
+- **Privacy Mode** — Menyamarkan informasi tertentu pada tampilan WhatsApp.
+- **Pengaturan Privasi** — Mengatur bagian yang ingin disamarkan, seperti nama kontak, pesan, foto profil, dan media.
+- **Splash Screen** — Tampilan pembuka dengan identitas AzharyDev.
 
-## Screenshots
+## 💻 Persyaratan Sistem
 
-Add application screenshots to `docs/screenshots/` and embed them here before publishing a public release.
+- Sistem operasi: Windows 10 atau lebih baru.
+- Koneksi internet.
+- Akun WhatsApp yang aktif.
 
-## Requirements
+## 📥 Download dan Instalasi
 
-- Windows 10/11 64-bit
-- Node.js 20 or newer (Node.js 24 is suitable)
-- npm
+1. Buka halaman [Releases](../../releases).
+2. Unduh installer `WA-MultiDesk-Setup-0.1.4.exe`.
+3. Jalankan file installer.
+4. Ikuti petunjuk instalasi sampai selesai.
+5. Buka WA MultiDesk dari Desktop atau Start Menu.
+6. Tambahkan akun WhatsApp dan pindai kode QR untuk login.
 
-## Run from source
+## 🛠️ Teknologi
 
-```bash
-npm install
-npm run dev
-```
+Aplikasi ini dikembangkan menggunakan:
 
-## Build the Windows installer
+- Electron
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Electron Builder
 
-Run from the project directory in PowerShell, Command Prompt, or Git Bash:
+## 🔒 Privasi dan Keamanan
 
-```bash
-npm install
-npm run dist:win
-```
+- Data sesi akun disimpan secara lokal di perangkat pengguna.
+- Aplikasi tidak mengunggah file sesi ke server yang dioperasikan AzharyDev.
+- Komunikasi dan autentikasi WhatsApp tetap berlangsung melalui layanan WhatsApp milik Meta.
+- Privacy Mode merupakan perlindungan visual pada tampilan aplikasi, bukan sistem enkripsi tambahan.
 
-The installer is generated in `release/` with the filename format:
+**Catatan:** Jangan membagikan folder data aplikasi kepada orang lain karena dapat berisi informasi sesi akun.
 
-`WA-MultiDesk-Setup-0.1.4.exe`
+## 📌 Versi
 
-The installer uses a guided NSIS setup flow with a welcome page, license page, installation-location selection, progress page, and completion page. It creates Start Menu and Desktop shortcuts. The app's local account data is preserved when uninstalling.
+Versi saat ini: **v0.1.4**
 
-## Local data and privacy
+## 👨‍💻 Developer
 
-Account metadata, WhatsApp Web browser sessions, and application settings are stored locally under:
+**AzharyDev**
 
-`%APPDATA%/wa-multidesk/`
+GitHub: [@azproject138](https://github.com/azproject138)
 
-**Do not share this folder.** It can contain session data that grants access to linked WhatsApp accounts. WhatsApp Web still communicates with Meta's services; this application does not make WhatsApp data private from WhatsApp or Meta.
+Repository: [WA-MultiDesk](https://github.com/azproject138/WA-MultiDesk)
 
-The installer does not bundle account sessions or personal data. Uninstalling the app does not delete the local data folder, so reinstalling can retain existing sessions.
+---
 
-## Important limitations
-
-- This is an Electron wrapper around the official WhatsApp Web website, not an official WhatsApp desktop product and not a WhatsApp Business API integration.
-- WhatsApp may change its website, login flow, supported browsers, or terms at any time. Compatibility with embedded Chromium is not guaranteed.
-- Notifications depend on WhatsApp Web permissions and Windows notification settings.
-- Privacy Mode is a visual blur feature. It is not encryption and cannot prevent screenshots, screen recording, developer tools, or access to an unlocked Windows account.
-- The app does not automate message sending, scrape chats, bypass QR linking, or circumvent WhatsApp protections.
-
-## Development notes
-
-- Electron main process: `electron/main.cjs`
-- Preload: `electron/preload.cjs`
-- Renderer: `src/`
-- NSIS artwork: `build/installer-sidebar.bmp` and `build/installer-header.bmp`
-
-## License
-
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+Dikembangkan oleh AzharyDev.
